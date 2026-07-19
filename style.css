@@ -1180,6 +1180,197 @@ body {
   transform: translateY(0);
 }
 
+/* ---------- ABOUT SECTION ---------- */
+#about {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-pad) 32px;
+  background: var(--clr-bg-2);
+  overflow: hidden;
+}
+
+.about-bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,0.07), transparent 70%);
+  filter: blur(60px);
+  top: -100px;
+  right: -150px;
+  pointer-events: none;
+}
+
+.about-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--grad-card);
+  border: 1px solid var(--clr-border);
+  border-radius: 28px;
+  padding: 52px 56px;
+  display: flex;
+  gap: 56px;
+  align-items: flex-start;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.about-card:hover {
+  border-color: rgba(249,115,22,0.25);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.25), var(--glow-orange);
+}
+
+/* Left column */
+.about-logo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.about-logo-wrap {
+  width: 130px;
+  height: 130px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 2px solid rgba(249,115,22,0.35);
+  box-shadow: var(--glow-orange);
+}
+
+.about-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-badge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 100px;
+  background: rgba(249,115,22,0.1);
+  border: 1px solid rgba(249,115,22,0.25);
+  color: var(--clr-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Right column */
+.about-info-col {
+  flex: 1;
+}
+
+.about-game-name {
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+  font-weight: 700;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.about-desc {
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.about-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(249,115,22,0.35), transparent);
+  margin-bottom: 28px;
+}
+
+/* Developer block */
+.about-dev-block {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(249,115,22,0.06);
+  border: 1px solid rgba(249,115,22,0.18);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.about-dev-block:hover {
+  background: rgba(249,115,22,0.1);
+  border-color: rgba(249,115,22,0.35);
+}
+
+.about-dev-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(249,115,22,0.25), rgba(192,38,211,0.2));
+  border: 1.5px solid rgba(249,115,22,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-dev-avatar svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--clr-primary);
+}
+
+.about-dev-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about-dev-label {
+  font-size: 0.72rem;
+  color: var(--clr-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.about-dev-name {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.2;
+}
+
+.about-dev-studio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--clr-primary);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+  margin-top: 2px;
+}
+
+.about-dev-studio:hover { opacity: 0.75; }
+
+.studio-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1024px) {
   .features-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1205,6 +1396,11 @@ body {
   .btn-download-inner { padding: 18px 28px; }
   .btn-download-label { font-size: 1.2rem; }
   .phone-frame { width: 220px; }
+  .about-card { flex-direction: column; align-items: center; padding: 36px 28px; gap: 32px; text-align: center; }
+  .about-logo-col { width: 100%; }
+  .about-badge-row { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .about-divider { background: linear-gradient(90deg, transparent, rgba(249,115,22,0.35), transparent); }
+  .about-dev-block { justify-content: center; }
 }
 
 @media (max-width: 480px) {
